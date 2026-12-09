@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  --background:#ffffff;
+  --foreground:#1a1a1a;
+  --ink:#070d1a;
+  --ink-2:#0e1830;
+  --layer-strategy:#edf4f8;
+  --layer-expression:#f6f1e8;
+  --layer-structure:#eef3ef;
+  --layer-encounter:#f4edf2;
+  --layer-stewardship:#edf0f4;
+  --layer-evidence:#eff3f7;
+  --layer-season:#f5efe7;
+  --layer-governance:#edf3f1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-charcoal:#1a1a1a;
+  --color-ink:#070d1a;
+  --color-ink-2:#0e1830;
+  --color-blue:#005A9C;
+  --color-glow:#4da8ff;
+  --color-gold:#B88A44;
+  --color-gold-soft:#e6bd7b;
+  --color-gold-ink:#8A6420;
+  --font-sans:var(--font-sans);
+  --font-serif:var(--font-serif);
+  --font-mono:var(--font-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background:#B88A44; color:#fff; }
+html { scroll-behavior:smooth; }
+* { box-sizing:border-box; }
+button, a, input, textarea, select { outline-offset:3px; }
+
+/* ---- Technical label type: every small uppercase tracked label becomes mono ---- */
+[class*="uppercase"][class*="tracking-["] {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+}
+
+/* ---- Page enter ---- */
+.page-in { animation:page-in .55s cubic-bezier(.22,1,.36,1) both; }
+@keyframes page-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+/* ---- Dark "ink" sections: aurora, grid, grain ---- */
+.aurora { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.aurora::before, .aurora::after { content:""; position:absolute; border-radius:9999px; filter:blur(90px); will-change:transform; }
+.aurora::before { width:min(56vw,780px); aspect-ratio:1; left:-12%; top:-35%; background:radial-gradient(circle,#1f6fd1 0%,transparent 65%); opacity:.55; animation:aurora-a 22s ease-in-out infinite alternate; }
+.aurora::after { width:min(46vw,640px); aspect-ratio:1; right:-10%; bottom:-30%; background:radial-gradient(circle,#c9964a 0%,transparent 65%); opacity:.4; animation:aurora-b 27s ease-in-out infinite alternate; }
+.grid-lines { position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px); background-size:64px 64px; -webkit-mask-image:radial-gradient(ellipse at 62% 42%,#000 18%,transparent 74%); mask-image:radial-gradient(ellipse at 62% 42%,#000 18%,transparent 74%); }
+.grain { position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes aurora-a { from { transform:translate3d(0,0,0) scale(1); } to { transform:translate3d(8%,10%,0) scale(1.15); } }
+@keyframes aurora-b { from { transform:translate3d(0,0,0) scale(1.05); } to { transform:translate3d(-10%,-8%,0) scale(.92); } }
+
+/* ---- Light page hero for inner pages ---- */
+.page-hero { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(180deg,#edf4f8 0%,#f6f9fb 100%); }
+.page-hero::before { content:""; position:absolute; z-index:-1; width:640px; height:640px; right:-10%; top:-35%; border-radius:9999px; background:radial-gradient(circle,rgba(0,90,156,.2),transparent 65%); filter:blur(30px); animation:aurora-a 24s ease-in-out infinite alternate; }
+.page-hero::after { content:""; position:absolute; z-index:-1; inset:0; background-image:linear-gradient(rgba(0,90,156,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,90,156,.07) 1px,transparent 1px); background-size:56px 56px; -webkit-mask-image:linear-gradient(180deg,#000,transparent 92%); mask-image:linear-gradient(180deg,#000,transparent 92%); }
+
+/* ---- Kinetic headline: each word rises in; pure CSS so it works before/without JS ---- */
+.word { display:inline-block; animation:word-in .9s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i) * 70ms + var(--d, 0ms)); }
+@keyframes word-in { from { opacity:0; transform:translateY(.5em); filter:blur(8px); } to { opacity:1; transform:none; filter:blur(0); } }
+.text-gradient { color:#9ccbff; }
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  .text-gradient { background:linear-gradient(100deg,#8ec5ff 0%,#e6bd7b 75%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+}
+.pulse-dot { animation:pulse-dot 2.2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100% { box-shadow:0 0 0 0 rgba(230,189,123,.55); } 50% { box-shadow:0 0 0 7px rgba(230,189,123,0); } }
+
+/* ---- Holographic layer stack ---- */
+.plate-in { animation:plate-in 1s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i) * 85ms + 500ms); }
+@keyframes plate-in { from { opacity:0; transform:translateY(calc((3.5 - var(--i)) * 38px)) scale(.94); } to { opacity:1; transform:none; } }
+.art-float { animation:art-float 9s ease-in-out infinite alternate; }
+@keyframes art-float { to { transform:translateY(-10px); } }
+
+/* ---- Marquee ---- */
+.marquee { display:flex; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.marquee__track { display:flex; flex-shrink:0; align-items:center; gap:2.5rem; padding-right:2.5rem; animation:marquee 42s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state:paused; }
+@keyframes marquee { to { transform:translateX(-100%); } }
+
+/* ---- Cards and buttons ---- */
+.spotlight { position:relative; isolation:isolate; }
+.spotlight::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; opacity:0; transition:opacity .3s ease; background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(0,90,156,.11),transparent 70%); }
+.spotlight:hover::before { opacity:1; }
+.btn-sheen { position:relative; overflow:hidden; isolation:isolate; }
+.btn-sheen::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%); transform:translateX(-120%); transition:transform .75s ease; }
+.btn-sheen:hover::after { transform:translateX(120%); }
+.nav-link { position:relative; transition:color .2s ease; }
+.nav-link::after { position:absolute; right:0; bottom:-7px; left:0; height:1px; background:#B88A44; content:""; transform:scaleX(0); transform-origin:left; transition:transform .24s ease; }
+.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-current="page"]::after { transform:scaleX(1); }
+.header-cta { transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.header-cta:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,90,156,.18); }
+.outline-text { color:transparent; -webkit-text-stroke:1px #e6bd7b; }
+
+/* ---- Scroll-linked line (progressive: browsers without scroll timelines just show the full line) ---- */
+@supports (animation-timeline: view()) {
+  .scroll-line { transform-origin:left; animation:grow-x linear both; animation-timeline:view(); animation-range:entry 10% cover 45%; }
+  @keyframes grow-x { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+}
+
+/* ---- Shared entrance used by hero copy ---- */
+.rise { animation:rise .9s cubic-bezier(.22,1,.36,1) both; }
+@keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+/* ---- Hero extras: pointer glow, scroll parallax, orbit art ---- */
+.hero-glow { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .4s ease; background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(77,168,255,.17),transparent 70%); }
+.orbit { transform-origin:200px 200px; }
+.orbit--a { animation:spin 80s linear infinite; }
+.orbit--b { animation:spin 120s linear infinite reverse; }
+.orbit--c { animation:spin 170s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@supports (animation-timeline: scroll()) {
+  .hero-content { animation:hero-out linear both; animation-timeline:scroll(root); animation-range:0 55vh; }
+  .hero-parallax { animation:hero-drift linear both; animation-timeline:scroll(root); animation-range:0 90vh; }
+  @keyframes hero-out { to { opacity:.15; transform:translateY(-36px); } }
+  @keyframes hero-drift { to { transform:translateY(90px); } }
+}
+
+/* ---- Scroll-lit statement: words brighten in sequence as the paragraph crosses the screen ---- */
+@supports (animation-timeline: view()) {
+  .stext { view-timeline-name:--stext; view-timeline-axis:block; }
+  .stext .sw { opacity:.16; animation:sw-light linear both; animation-timeline:--stext; animation-range:cover calc(12% + var(--p) * 34%) cover calc(22% + var(--p) * 34%); }
+  @keyframes sw-light { to { opacity:1; } }
+}
+
+/* ---- Vertical timeline that draws itself ---- */
+.vline { position:absolute; left:0; top:0; bottom:0; width:2px; background:rgba(26,26,26,.12); }
+.vline--dark { background:rgba(255,255,255,.14); }
+.vline__fill { position:absolute; inset:0; transform-origin:top; background:linear-gradient(180deg,#B88A44,#005A9C); }
+.step-dot { background:#fff; }
+@supports (animation-timeline: view()) {
+  .vline__fill { animation:grow-y linear both; animation-timeline:view(); animation-range:cover 12% cover 78%; }
+  .step-dot { animation:dot-on linear both; animation-timeline:view(); animation-range:entry 55% entry 100%; }
+  @keyframes grow-y { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  @keyframes dot-on { from { background:#fff; transform:scale(.85); } to { background:#f1e6d3; transform:scale(1); } }
+}
+
+/* ---- Diagnostic radar ---- */
+.radar-shape { transform-origin:50% 50%; animation:radar-in 1.1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes radar-in { from { opacity:0; transform:scale(.15); } to { opacity:1; transform:none; } }
+
+/* ---- Scrollbar-free horizontal nav ---- */
+.no-scrollbar { scrollbar-width:none; }
+.no-scrollbar::-webkit-scrollbar { display:none; }
+
+/* ---- Reduced motion: no looping, no travel, content simply appears ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; animation-delay:0ms !important; transition-duration:0.01ms !important; }
+  .marquee__track, .orbit, .hero-content, .hero-parallax, .vline__fill, .step-dot, .scroll-line { animation:none !important; }
+  .stext .sw { animation:none !important; opacity:1 !important; }
+  .marquee { flex-wrap:wrap; }
+}
