@@ -32,6 +32,21 @@ Copy `.env.example` to `.env.local` for development, and add the same values in 
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Delivers contact-form enquiries to your inbox through [Resend](https://resend.com). Until set, the form falls back to opening an email draft. |
 | `NEXT_PUBLIC_BOOKING_URL` | Cal.com / Calendly link. Shows a booking section on `/contact`. Leave empty to hide it. |
 
+## Brand assets
+
+All logo files live in `public/brand/` (served at `/brand/...`); `public/brand/brand-guide.png` is the one-page usage guide.
+
+| File | Use |
+|---|---|
+| `summus-logo.svg` / `-reversed.svg` | Primary lockup for light / dark backgrounds |
+| `summus-wordmark.svg` / `-reversed.svg` | Compact lockup without the descriptor, for small spaces |
+| `summus-logo-black.svg` / `-white.svg` | One-colour versions |
+| `summus-logo-stacked.svg` / `-reversed.svg` | Vertical lockup |
+| `summus-mark*.svg` | The contour S on its own |
+| `favicon.svg`, `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `icon-*.png` | Browser tab, home-screen and app icons (wired up automatically) |
+
+In code, use `components/layout/Logo.tsx` (inline SVG, `variant="light" | "dark"`, `compact`). Its path data is in `components/layout/logo-paths.ts`. Typefaces are converted to outlines, so the logo has no font dependency.
+
 ## Where things live
 
 ```

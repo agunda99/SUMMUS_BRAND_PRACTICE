@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Logo } from "@/components/layout/Logo";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion, useScroll } from "framer-motion";
@@ -9,7 +9,6 @@ import { Container } from "@/components/ui/Container";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
@@ -67,15 +66,11 @@ export function Header() {
   return <header className="sticky top-0 z-50 border-b border-charcoal/8 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
     <m.div aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-0.5 origin-left bg-gradient-to-r from-blue via-glow to-gold" style={{ scaleX: scrollYProgress }} />
     <Container className="flex h-20 items-center justify-between">
-      <Link href="/" aria-label="Summus Brand Practice home" className="flex flex-col leading-none">
-        <span className="font-serif text-3xl font-semibold text-charcoal">Summus</span>
-        <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.28em] text-blue">Brand Practice</span>
+      <Link href="/" aria-label="Summus Brand Practice home" className="flex items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
+        <Logo compact className="h-10 w-auto sm:hidden" /><Logo className="hidden h-11 w-auto sm:block" />
       </Link>
       <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
-        {SITE.nav.map((item) => {
-          const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined} className={`nav-link text-sm font-medium hover:text-blue ${current ? "text-blue" : "text-charcoal/75"}`}>{item.label}</Link>;
-        })}
+        {SITE.nav.map((item) => <Link key={item.href} href={item.href} className="nav-link text-sm font-medium text-charcoal/75 hover:text-blue">{item.label}</Link>)}
       </nav>
       <Link href="/contact" className="header-cta hidden min-h-11 items-center rounded-sm bg-blue px-5 text-sm font-semibold text-white hover:bg-[#00487d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue lg:flex">Talk to Summus</Link>
       <button ref={triggerRef} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label="Open menu" className={`${open ? "hidden" : "flex"} size-11 items-center justify-center rounded-sm text-charcoal hover:bg-charcoal/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue lg:hidden`} onClick={() => setOpen(true)}>
@@ -95,10 +90,7 @@ export function Header() {
         </button>
       </div>
       <nav aria-label="Mobile" className="mx-auto flex max-w-xl flex-col">
-        {SITE.nav.map((item) => {
-          const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined} onClick={() => setOpen(false)} className={`border-b border-charcoal/10 py-4 text-xl font-semibold ${current ? "border-l-2 border-l-blue bg-blue/[.04] pl-3 text-blue" : ""}`}>{item.label}</Link>;
-        })}
+        {SITE.nav.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="border-b border-charcoal/10 py-4 text-xl font-semibold">{item.label}</Link>)}
         <Link href="/contact" onClick={() => setOpen(false)} className="mt-6 flex min-h-12 items-center justify-center rounded-sm bg-blue px-5 font-semibold text-white">Talk to Summus</Link>
       </nav>
     </m.div>}

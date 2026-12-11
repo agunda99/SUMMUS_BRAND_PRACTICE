@@ -11,7 +11,6 @@ import { Marquee } from "@/components/home/Marquee";
 import { BookCallCta } from "@/components/cta/BookCallCta";
 import { ScrollText } from "@/components/motion/ScrollText";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { SectionNav } from "@/components/motion/SectionNav";
 import { Testimonials } from "@/components/testimonials/Testimonials";
 import { FRAMEWORK_LAYERS, getLayer } from "@/lib/content/framework";
 import { SERVICES } from "@/lib/content/services";
@@ -28,14 +27,6 @@ const eyebrow = "flex items-center gap-3 text-xs font-bold uppercase tracking-[0
 const rule = <span aria-hidden="true" className="h-px w-8 bg-gold" />;
 // One rhythm for every section: same vertical padding, alternating backgrounds, a hairline between them.
 const section = "border-t border-charcoal/10 py-16 sm:py-20";
-const storySections = [
-  { id: "belief", label: "The idea" },
-  { id: "story", label: "Why brands drift" },
-  { id: "signs", label: "Signs to look for" },
-  { id: "framework", label: "The framework" },
-  { id: "how", label: "How we work" },
-  { id: "faq", label: "FAQs" },
-];
 
 export default function Home() {
   const { hero } = HOME_CONTENT;
@@ -61,9 +52,8 @@ export default function Home() {
       </Container>
       <div className="relative border-t border-white/10 py-5"><Marquee items={FRAMEWORK_LAYERS.map((layer) => layer.title)} /></div>
     </section>
-    <SectionNav items={storySections} label="On this page" />
     {/* 1b. Manifesto: words light up as you scroll */}
-    <section id="belief" className="relative isolate scroll-mt-36 overflow-hidden bg-ink py-20 text-white sm:py-28">
+    <section className="relative isolate overflow-hidden bg-ink py-20 text-white sm:py-28">
       <div aria-hidden="true" className="grain" />
       <Container className="relative max-w-5xl">
         <p className="mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-gold-soft"><span aria-hidden="true" className="h-px w-8 bg-gold-soft" />{HOME_CONTENT.manifesto.eyebrow}</p>
@@ -85,7 +75,7 @@ export default function Home() {
       </Stagger>
     </Container></section>
     {/* 4. The challenge and our approach, side by side as cards */}
-    <section id="story" className="scroll-mt-36 bg-white py-16 sm:py-20"><Container>
+    <section className="bg-white py-16 sm:py-20"><Container>
       <Stagger className="grid gap-6 lg:grid-cols-2">
         <StaggerItem className="h-full"><div className="h-full rounded-sm border border-charcoal/10 bg-[#f7f7f5] p-8 sm:p-10"><p className={eyebrow}>{rule}{HOME_CONTENT.problem.eyebrow}</p><h2 className="mt-4 font-serif text-3xl sm:text-4xl">{HOME_CONTENT.problem.title}</h2><p className="mt-5 text-lg leading-8 text-charcoal/75">{HOME_CONTENT.problem.body}</p></div></StaggerItem>
         <StaggerItem className="h-full"><div className="h-full rounded-sm border border-blue/25 bg-[#edf4f8] p-8 sm:p-10"><p className={eyebrow}>{rule}{HOME_CONTENT.solution.eyebrow}</p><h2 className="mt-4 font-serif text-3xl sm:text-4xl">{HOME_CONTENT.solution.title}</h2><p className="mt-5 text-lg leading-8 text-charcoal/75">{HOME_CONTENT.solution.body}</p></div></StaggerItem>
@@ -93,7 +83,7 @@ export default function Home() {
     </Container></section>
 
     {/* 5. Is this for you? Each sign points to the layer behind it */}
-    <section id="signs" className={`${section} scroll-mt-36 bg-[#f7f7f5]`}><Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+    <section className={`${section} bg-[#f7f7f5]`}><Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
       <div className="lg:sticky lg:top-28">
         <SectionHeading eyebrow="Is this for you?" title={HOME_CONTENT.signsTitle} intro={HOME_CONTENT.signsIntro} />
         <p className="mt-6 max-w-md rounded-sm border-l-4 border-gold bg-white p-5 text-charcoal/80">{HOME_CONTENT.signsNote}</p>
@@ -109,7 +99,7 @@ export default function Home() {
     </Container></section>
 
     {/* 6. The framework */}
-    <section id="framework" className={`${section} scroll-mt-36 bg-white`}><Container>
+    <section className={`${section} bg-white`}><Container>
       <SectionHeading eyebrow="The framework" title={HOME_CONTENT.framework.title} intro={HOME_CONTENT.framework.intro} />
       <div className="mt-10"><FrameworkGrid layers={FRAMEWORK_LAYERS} /></div>
       <div className="mt-10 flex flex-col items-start gap-4 border-t border-charcoal/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
@@ -129,7 +119,7 @@ export default function Home() {
     </Container></section>
 
     {/* 7. How it works: dark stage, outlined numerals, scroll-drawn connector line */}
-    <section id="how" className="relative isolate scroll-mt-36 overflow-hidden bg-ink py-16 text-white sm:py-24">
+    <section id="how" className="relative isolate scroll-mt-24 overflow-hidden bg-ink py-16 text-white sm:py-24">
       <div aria-hidden="true" className="aurora" /><div aria-hidden="true" className="grid-lines" /><div aria-hidden="true" className="grain" />
       <Container className="relative">
         <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-gold-soft"><span aria-hidden="true" className="h-px w-8 bg-gold-soft" />How it works</p>
@@ -166,7 +156,7 @@ export default function Home() {
     <Testimonials />
 
     {/* 9. FAQ */}
-    <section id="faq" className={`${section} scroll-mt-36 bg-[#f7f7f5]`}><Container className="max-w-4xl">
+    <section className={`${section} bg-[#f7f7f5]`}><Container className="max-w-4xl">
       <SectionHeading eyebrow="FAQ" title={HOME_CONTENT.faqTitle} />
       <div className="mt-10 divide-y divide-charcoal/10 border-y border-charcoal/10">{HOME_CONTENT.faq.map((item) => <details key={item.q} className="group py-5"><summary className="cursor-pointer list-none text-lg font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">{item.q}<span aria-hidden="true" className="float-right text-gold-ink group-open:hidden">+</span><span aria-hidden="true" className="float-right hidden text-gold-ink group-open:inline">−</span></summary><p className="mt-4 max-w-3xl leading-7 text-charcoal/75"><InlineLinks text={item.a} /></p></details>)}</div>
       <p className="mt-6 text-charcoal/75">New to branding? <Link href="/brand-basics" className="font-semibold text-blue underline underline-offset-4">Start with Brand Basics</Link>.</p>

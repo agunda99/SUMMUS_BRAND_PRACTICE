@@ -35,7 +35,7 @@ export function HoloStack({ layers, label, hint }: Props) {
   const current = active === null ? null : layers[active];
 
   return <figure aria-label={label} className="w-full max-w-md justify-self-center lg:justify-self-end">
-    <figcaption aria-hidden="true" className="mb-5 min-h-[116px] rounded-md border border-white/10 bg-white/[.04] p-4 backdrop-blur-sm">
+    <figcaption aria-hidden="true" className="mt-5 min-h-[116px] rounded-md border border-white/10 bg-white/[.04] p-4 backdrop-blur-sm">
       {current
         ? <><p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold-soft">Layer {String(current.id).padStart(2, "0")} · {current.title} answers</p><p className="mt-2 text-sm leading-6 text-white/85">{current.plain}</p></>
         : <><p className="font-mono text-[10px] uppercase tracking-[0.22em] text-glow">{label}</p><p className="mt-2 text-sm leading-6 text-white/65">{hint}</p></>}
@@ -66,5 +66,6 @@ export function HoloStack({ layers, label, hint }: Props) {
         })}
       </m.ol>
     </div>
+    
   </figure>;
 }
