@@ -20,6 +20,15 @@ export default function ServicesPage() {
     
     <PageHero crumbs={[{ label: "Services" }]} eyebrow="Engagement models" title="Start with the problem. Not a package." intro="Choose a focused sprint or bring us the whole challenge. We scope each engagement around the decisions that need to change, and the outcomes they should unlock." />
 
+    <section className="border-b border-charcoal/10 py-8"><Container>
+      <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <span className="font-bold text-charcoal/55">Browse by practice:</span>
+        <Link href="/studio" className="font-bold text-blue underline underline-offset-4">Studio</Link>
+        <Link href="/engage" className="font-bold text-blue underline underline-offset-4">Engage</Link>
+        <Link href="/sustain" className="font-bold text-blue underline underline-offset-4">Sustain</Link>
+      </div>
+    </Container></section>
+
     <section className="border-t border-charcoal/10 py-16 sm:py-20">
       <Container>
         <SectionHeading title="Which one fits?" intro={SERVICE_PICKER.intro} />

@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   // Lets you open `npm run dev` from another device or VM by IP (for example http://10.0.2.62:3000).
   // Without it Next blocks the hot-reload connection. Dev only: no effect in production.
   allowedDevOrigins: ["10.0.2.62", "10.0.2.2", "192.168.*.*", "10.*.*.*"],
+  async redirects() {
+    return [{
+      source: "/:path*",
+      has: [{ type: "host", value: "(?<vercelHost>.+\\.vercel\\.app)" }],
+      destination: "https://summus.co.ke/:path*",
+      permanent: true,
+    }];
+  },
   async headers() {
     return [{
       source: "/(.*)",

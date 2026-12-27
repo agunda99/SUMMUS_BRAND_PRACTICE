@@ -37,7 +37,7 @@ export default function Home() {
     {/* 1. Hero: dark "ink" stage with kinetic headline and an interactive 3D layer stack */}
     <section className="relative isolate overflow-hidden bg-ink text-white">
       <div aria-hidden="true" className="aurora" /><div aria-hidden="true" className="grid-lines" /><div aria-hidden="true" className="grain" />
-      <Container className="relative grid items-center gap-12 pb-12 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:pb-16 lg:pt-24">
+      <Container className="relative grid items-center gap-12 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:pb-16 lg:pt-16">
         <div>
           <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-gold-soft"><span aria-hidden="true" className="pulse-dot size-2 rounded-full bg-gold-soft" />{hero.eyebrow}</p>
           <h1 className="font-serif text-[2.6rem] leading-[1.03] tracking-tight sm:text-6xl lg:text-[76px]">
@@ -48,7 +48,7 @@ export default function Home() {
           <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "1050ms" }}><Button href="#how" variant="light">{hero.primaryCta}</Button><Button href="/contact" variant="ghost">{hero.secondaryCta}</Button></div>
           <p className="rise mt-7 text-sm text-white/70" style={{ animationDelay: "1200ms" }}>{hero.diagnosticNudge} <Link href="/diagnostic" className="font-bold text-gold-soft underline underline-offset-4 hover:text-white">{hero.diagnosticLink} →</Link></p>
         </div>
-        <HoloStack layers={FRAMEWORK_LAYERS.map(({ slug, id, title, subtitle, plain }) => ({ slug, id, title, subtitle, plain }))} label={hero.stackLabel} hint={hero.stackHint} />
+        <HoloStack layers={FRAMEWORK_LAYERS.map(({ slug, id, title, subtitle, plain }) => ({ slug, id, title, subtitle, plain }))} label={hero.stackLabel} hint={hero.stackHint} hintTouch={hero.stackHintTouch} />
       </Container>
       <div className="relative border-t border-white/10 py-5"><Marquee items={FRAMEWORK_LAYERS.map((layer) => layer.title)} /></div>
     </section>

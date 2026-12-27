@@ -67,7 +67,7 @@ export function Header() {
     <m.div aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-0.5 origin-left bg-gradient-to-r from-blue via-glow to-gold" style={{ scaleX: scrollYProgress }} />
     <Container className="flex h-20 items-center justify-between">
       <Link href="/" aria-label="Summus Brand Practice home" className="flex items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
-        <Logo compact className="h-10 w-auto sm:hidden" /><Logo className="hidden h-11 w-auto sm:block" />
+        <Logo compact className="h-10 w-auto sm:hidden" /><Logo bigTag className="hidden h-12 w-auto sm:block" />
       </Link>
       <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
         {SITE.nav.map((item) => <Link key={item.href} href={item.href} className="nav-link text-sm font-medium text-charcoal/75 hover:text-blue">{item.label}</Link>)}

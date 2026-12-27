@@ -2,8 +2,8 @@ export const SITE = {
   name: "Summus Brand Practice",
   tagline: "Full-Spectrum Branding, From Strategy to Season",
   /** Canonical origin. Set NEXT_PUBLIC_SITE_URL in your host to override. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.summusbrand.com").replace(/\/$/, ""),
-  email: "hello@summusbrand.com",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://summus.co.ke").replace(/\/$/, ""),
+  email: "talk-us@summus.co.ke",
   copyrightYear: 2026, // only the server-rendered fallback; browsers show the current year
   nav: [
     { label:"Framework", href:"/framework" },
@@ -27,6 +27,7 @@ export const HOME_CONTENT = {
     diagnosticLink: "Take the free 2-minute check",
     stackLabel: "The eight layers of a whole brand",
     stackHint: "Hover or focus a layer to see the question it answers.",
+    stackHintTouch: "Tap a layer to explore it.",
   },
   manifesto: { eyebrow: "What we believe", text: "A brand is not a logo. It is every decision your organization makes about who it is, what it offers, and how it treats people, made the same way, by everyone, every time." },
   plainSummary: [
